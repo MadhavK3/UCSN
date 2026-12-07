@@ -1,0 +1,11 @@
+UCSN (Urban Climate & Resilience Grid)
+Copyright (c) 2026 UCSN Authors. All Rights Reserved.
+
+This product includes third-party open-source software components.
+Complete machine-readable license inventories for backend and frontend
+dependencies are maintained in:
+  - licenses-backend.json
+  - licenses-frontend.json
+
+All third-party trademarks, copyrights, and licenses belong to their
+respective owners.

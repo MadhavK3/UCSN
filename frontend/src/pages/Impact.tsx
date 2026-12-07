@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import {
-  TrendingUp,
   Leaf,
   Zap,
   Shield,
   Target,
-  BarChart3,
   Award,
   IndianRupee
 } from 'lucide-react'

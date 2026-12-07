@@ -51,12 +51,22 @@ pnpm-debug.log*
 frontend/dist/
 /.vite/
 
-# Logs
+# Logs & PIDs
 *.log
+*.pid
 
-# Misc
+# Databases
 *.sqlite3
+*.db
+*.sqlite*
 backend/test-report.pdf
 
 # Environment variables
 .env
+.env.*
+!.env.example
+
+# Coverage
+htmlcov/
+.coverage.*
+frontend/coverage/

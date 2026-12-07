@@ -7,9 +7,7 @@ import {
   Zap,
   Activity,
   CheckCircle,
-  XCircle,
-  Play,
-  BarChart3
+  Play
 } from 'lucide-react'
 
 const AIMLHub: React.FC = () => {

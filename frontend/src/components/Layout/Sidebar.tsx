@@ -9,7 +9,7 @@ import {
   Map,
   Cpu,
   AlertTriangle,
-  Stack
+  Layers
 } from 'lucide-react'
 
 interface SidebarProps {
@@ -22,7 +22,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, toggleSidebar }) => {
 
   const navItems = [
     { name: 'Overview', href: '/dashboard', icon: LayoutDashboard },
-    { name: 'Digital Twin', href: '/digital-twin', icon: Stack },
+    { name: 'Digital Twin', href: '/digital-twin', icon: Layers },
     { name: 'Heatmap', href: '/dashboard/heatmap', icon: Map },
     { name: 'Coastal Shield', href: '/dashboard/coastal', icon: BarChart3 },
     { name: 'Energy Grid', href: '/dashboard/energy', icon: Cpu },
