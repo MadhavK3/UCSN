@@ -1,11 +1,12 @@
 import asyncio
 import json
-from datetime import datetime, timezone
-from typing import Set
+from datetime import UTC, datetime
+
 from apscheduler.schedulers.background import BackgroundScheduler
+
 from app.database import Notification, Reminder, SessionLocal
 
-_subscribers: Set[asyncio.Queue] = set()
+_subscribers: set[asyncio.Queue] = set()
 _scheduler: BackgroundScheduler | None = None
 
 
@@ -32,7 +33,7 @@ def process_due_reminders() -> None:
     """Check for due reminders in the DB, create notifications, and broadcast via SSE."""
     db = SessionLocal()
     try:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         due = (
             db.query(Reminder)
             .filter(Reminder.is_sent.is_(False), Reminder.remind_at <= now)

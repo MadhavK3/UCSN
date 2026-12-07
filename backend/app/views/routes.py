@@ -1,23 +1,35 @@
 import os
+
 from dotenv import load_dotenv
+
 load_dotenv(dotenv_path=os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), '.env'))
 
-from fastapi import APIRouter, Query
-from fastapi import HTTPException, Response
-from fastapi.responses import StreamingResponse
-from typing import List, Dict
-from app.viewmodels.ingestion.openweather import fetch_weather
-from app.viewmodels.ingestion.openweather import fetch_temperature_grid
-from app.viewmodels.ingestion.openweather import fetch_weather_by_coords, reverse_geocode
-from app.viewmodels.ingestion.satellite import fetch_satellite_data
+
 import requests
-from app.viewmodels.ml.uhi import run_uhi_model
-from app.viewmodels.ml.flood import run_flood_model
-from app.viewmodels.ml.energy import run_energy_model
-from app.viewmodels.ml.green_simulation import detect_hotspots, simulate_green_interventions, control_cooling_system
-from app.viewmodels.ml.coastal import run_coastal_shield_simulation, get_wave_energy_status
-from app.viewmodels.ml.command_hub import get_command_hub_status, trigger_response
+from fastapi import APIRouter, HTTPException, Query
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
+
+from app.viewmodels.ingestion.openweather import (
+    fetch_temperature_grid,
+    fetch_weather,
+    fetch_weather_by_coords,
+    reverse_geocode,
+)
+from app.viewmodels.ingestion.satellite import fetch_satellite_data
+from app.viewmodels.ml.coastal import (
+    get_wave_energy_status,
+    run_coastal_shield_simulation,
+)
+from app.viewmodels.ml.command_hub import get_command_hub_status, trigger_response
+from app.viewmodels.ml.energy import run_energy_model
+from app.viewmodels.ml.flood import run_flood_model
+from app.viewmodels.ml.green_simulation import (
+    control_cooling_system,
+    detect_hotspots,
+    simulate_green_interventions,
+)
+from app.viewmodels.ml.uhi import run_uhi_model
 
 router = APIRouter()
 
@@ -160,21 +172,44 @@ def post_hub_trigger(req: TriggerRequest):
     return trigger_response(req.system, req.action, req.target)
 
 from app.viewmodels.ai.gemini_agent import get_gemini_response
-from app.viewmodels.ml.carbon_tracker import calculate_carbon_offset, calculate_energy_carbon_savings
-from app.viewmodels.ml.cost_benefit import calculate_intervention_cba, optimize_intervention_mix
-from app.viewmodels.ai.recommendations import generate_ai_recommendations, get_smart_recommendation_for_condition
-from app.viewmodels.ml.forecasting import forecast_temperature, forecast_flood_risk, forecast_energy_demand
-from app.viewmodels.ml.anomaly_detection import detect_temperature_anomalies, detect_rainfall_anomalies, detect_energy_anomalies
-from app.viewmodels.ml.auto_decision import get_automated_decisions, execute_automated_decision
-from app.viewmodels.ml.hazard_timeline import generate_hazard_timeline
+from app.viewmodels.ai.recommendations import (
+    generate_ai_recommendations,
+    get_smart_recommendation_for_condition,
+)
+from app.viewmodels.digital_twin.digital_twin_engine import get_digital_twin_state
+from app.viewmodels.digital_twin.orchestrator.action_simulator import ActionSimulator
+from app.viewmodels.digital_twin.scenario_runner import run_scenario
+from app.viewmodels.digital_twin.sensor_simulation import (
+    generate_dynamic_heatmap,
+    generate_wind_flow_simulation,
+)
+from app.viewmodels.ml.anomaly_detection import (
+    detect_energy_anomalies,
+    detect_rainfall_anomalies,
+    detect_temperature_anomalies,
+)
+from app.viewmodels.ml.auto_decision import (
+    execute_automated_decision,
+    get_automated_decisions,
+)
+from app.viewmodels.ml.carbon_tracker import (
+    calculate_carbon_offset,
+    calculate_energy_carbon_savings,
+)
 from app.viewmodels.ml.city_risk_score import get_city_risk_scores
+from app.viewmodels.ml.cost_benefit import (
+    calculate_intervention_cba,
+    optimize_intervention_mix,
+)
+from app.viewmodels.ml.forecasting import (
+    forecast_energy_demand,
+    forecast_flood_risk,
+    forecast_temperature,
+)
+from app.viewmodels.ml.hazard_timeline import generate_hazard_timeline
 from app.viewmodels.ml.multi_agent_orchestrator import get_multi_agent_orchestration
 from app.viewmodels.ml.policy_engine import get_policy_engine
-from app.viewmodels.digital_twin.digital_twin_engine import get_digital_twin_state
-from app.viewmodels.digital_twin.scenario_runner import run_scenario
-from app.viewmodels.digital_twin.sensor_simulation import generate_dynamic_heatmap, generate_wind_flow_simulation
-from app.viewmodels.digital_twin.orchestrator.decision_engine import VirtualDecisionEngine
-from app.viewmodels.digital_twin.orchestrator.action_simulator import ActionSimulator
+
 
 class ChatRequest(BaseModel):
     prompt: str
@@ -380,12 +415,11 @@ def get_roads():
         return json.load(f)
 
 class ActionSimulationRequest(BaseModel):
-    actions: List[Dict]
+    actions: list[dict]
 
 @router.post("/digital-twin/simulate-actions")
 def post_simulate_actions(req: ActionSimulationRequest):
     from app.viewmodels.digital_twin.digital_twin_engine import DigitalTwinEngine
-    from app.viewmodels.digital_twin.orchestrator.action_simulator import ActionSimulator
     
     engine = DigitalTwinEngine()
     state = engine.generate_state(include_projections=False)

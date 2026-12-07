@@ -2,10 +2,11 @@
 Heat Island Model for Digital Twin
 Simulates urban heat island intensity based on building density, green coverage, and traffic
 """
-import numpy as np
-from datetime import datetime
-from typing import Dict, List
 import math
+from datetime import datetime
+
+import numpy as np
+
 
 class HeatModel:
     """Model for calculating urban heat island intensity"""
@@ -15,7 +16,7 @@ class HeatModel:
         self.base_temp = base_temp  # Base temperature from live weather
         self.hour = datetime.now().hour
     
-    def calculate_heat_island(self) -> Dict:
+    def calculate_heat_island(self) -> dict:
         """Calculate heat island intensity for all zones"""
         zones = self._get_zone_configs()
         zone_heat = {}
@@ -105,7 +106,7 @@ class HeatModel:
         else:
             return "Low"
     
-    def _get_zone_configs(self) -> List[Dict]:
+    def _get_zone_configs(self) -> list[dict]:
         """Get zone configurations"""
         return [
             {"id": "zone_isbt", "traffic_intensity": 0.95, "green_coverage": 0.1, "building_density": 0.9},

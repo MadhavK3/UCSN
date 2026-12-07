@@ -2,15 +2,15 @@
 AI-Powered Recommendations Engine
 Analyzes current conditions and suggests optimal interventions
 """
-import os
+from datetime import datetime
+
 from app.viewmodels.ai.gemini_agent import get_gemini_response
 from app.viewmodels.ml.command_hub import get_command_hub_status
-from app.viewmodels.ml.green_simulation import detect_hotspots
 from app.viewmodels.ml.cost_benefit import optimize_intervention_mix
-from datetime import datetime
-from typing import Dict, List
+from app.viewmodels.ml.green_simulation import detect_hotspots
 
-def generate_ai_recommendations(city: str = "Mumbai", budget_usd: float = None) -> Dict:
+
+def generate_ai_recommendations(city: str = "Mumbai", budget_usd: float | None = None) -> dict:
     """
     Generate AI-powered recommendations based on current city status
     
@@ -96,7 +96,7 @@ def generate_ai_recommendations(city: str = "Mumbai", budget_usd: float = None) 
             "priority": "HIGH",
             "intervention": "Activate Air Purification Systems",
             "zones": "City center and high-traffic areas",
-            "expected_impact": f"Reduce AQI by 20-30 points",
+            "expected_impact": "Reduce AQI by 20-30 points",
             "urgency": "High" if aqi > 200 else "Medium"
         })
         recommendations_list.append({
@@ -141,7 +141,7 @@ def generate_ai_recommendations(city: str = "Mumbai", budget_usd: float = None) 
     
     try:
         ai_insights = get_gemini_response(ai_prompt)
-    except:
+    except Exception:
         ai_insights = "AI analysis temporarily unavailable. Using rule-based recommendations."
     
     # If budget provided, get optimized mix
@@ -165,7 +165,7 @@ def generate_ai_recommendations(city: str = "Mumbai", budget_usd: float = None) 
         "total_recommendations": len(recommendations_list)
     }
 
-def get_smart_recommendation_for_condition(condition_type: str, severity: str, city: str = "Mumbai") -> Dict:
+def get_smart_recommendation_for_condition(condition_type: str, severity: str, city: str = "Mumbai") -> dict:
     """
     Get a single smart recommendation for a specific condition
     

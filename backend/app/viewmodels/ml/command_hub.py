@@ -1,13 +1,10 @@
-from app.viewmodels.ml.uhi import run_uhi_model
-from app.viewmodels.ml.flood import run_flood_model
-from app.viewmodels.ml.energy import run_energy_model
-from app.viewmodels.ml.coastal import run_coastal_shield_simulation
-from app.viewmodels.ml.green_simulation import detect_hotspots
-from app.viewmodels.ingestion.openweather import fetch_weather, fetch_forecast
-import random
 import math
 import os
+import random
 from datetime import datetime
+
+from app.viewmodels.ingestion.openweather import fetch_forecast, fetch_weather
+from app.viewmodels.ml.coastal import run_coastal_shield_simulation
 
 # Global simulation state to track active interventions and their energy impact
 SIMULATION_STATE = {
@@ -32,7 +29,7 @@ def get_command_hub_status(city: str = "Mumbai"):
     if weather_data and "main" in weather_data:
         # Convert Kelvin to Celsius
         current_temp = weather_data["main"]["temp"] - 273.15
-        humidity = weather_data["main"]["humidity"]
+        weather_data["main"]["humidity"]
         avg_temp = current_temp
         
         # Estimate hotspots based on real temp
@@ -78,8 +75,8 @@ def get_command_hub_status(city: str = "Mumbai"):
                 trend = "Rising" # Hotter -> More AC -> More Demand
             elif next_forecast_temp < avg_temp - 1:
                 trend = "Falling"
-        except:
-            pass
+        except Exception as e:
+            print(f"Trend calculation error: {e}")
             
     # Demand calculation based on real temp + ACTIVE INTERVENTIONS
     # Higher temp = Higher demand

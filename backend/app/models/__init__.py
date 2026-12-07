@@ -1,5 +1,5 @@
 from pydantic import BaseModel
-from typing import List, Optional
+
 
 class Weather(BaseModel):
     city: str
@@ -15,9 +15,9 @@ class Hotspot(BaseModel):
 class FloodAlert(BaseModel):
     zone: str
     risk: str
-    rainfall: Optional[float]
-    tide: Optional[float]
-    prediction: Optional[str]
+    rainfall: float | None
+    tide: float | None
+    prediction: str | None
 
 class EnergyForecast(BaseModel):
     city: str

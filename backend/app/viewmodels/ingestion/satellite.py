@@ -1,5 +1,5 @@
 import os
-from datetime import datetime
+from datetime import UTC, datetime
 
 
 def fetch_satellite_data(area: str):
@@ -11,7 +11,7 @@ def fetch_satellite_data(area: str):
     gee_key = os.getenv("GEE_SERVICE_ACCOUNT_JSON") or os.getenv("GEE_API_KEY")
     if not gee_key:
         # Synthetic response with minimal fields similar to what downstream ML expects
-        timestamp = datetime.utcnow().isoformat() + "Z"
+        timestamp = datetime.now(UTC).isoformat()
         return {
             "type": "FeatureCollection",
             "features": [

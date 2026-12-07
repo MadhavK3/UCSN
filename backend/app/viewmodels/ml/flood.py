@@ -1,5 +1,6 @@
 import random
 
+
 def run_flood_model(rainfall_data=None, tide_data=None):
     # Simulate dynamic risk based on random factors for demo purposes
     rainfall = random.randint(50, 200)

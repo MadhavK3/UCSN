@@ -1,11 +1,13 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
+
 from fastapi.testclient import TestClient
+
 from main import app
 
 
 def test_reminders_crud():
     with TestClient(app) as client:
-        remind_at = (datetime.now(timezone.utc) + timedelta(minutes=10)).isoformat()
+        remind_at = (datetime.now(UTC) + timedelta(minutes=10)).isoformat()
         res = client.post(
             "/api/reminders",
             json={

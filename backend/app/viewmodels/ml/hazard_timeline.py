@@ -2,12 +2,18 @@
 Hazard Intensity Timeline + Future Projection
 Shows next 6/12/24 hours with confidence intervals and worst-case scenarios
 """
-import numpy as np
 from datetime import datetime, timedelta
-from typing import Dict, List
-from app.viewmodels.ml.forecasting import forecast_temperature, forecast_flood_risk, forecast_energy_demand
 
-def generate_hazard_timeline(city: str = "Mumbai", hours_ahead: int = 24) -> Dict:
+import numpy as np
+
+from app.viewmodels.ml.forecasting import (
+    forecast_energy_demand,
+    forecast_flood_risk,
+    forecast_temperature,
+)
+
+
+def generate_hazard_timeline(city: str = "Mumbai", hours_ahead: int = 24) -> dict:
     """
     Generate comprehensive hazard timeline with projections
     Shows: heatwave probability, flood surge levels, AQI trends with confidence intervals

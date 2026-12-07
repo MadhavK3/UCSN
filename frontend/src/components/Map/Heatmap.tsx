@@ -162,8 +162,8 @@ const Heatmap = forwardRef<HeatmapHandle, HeatmapProps>(({ center, zoom }, ref) 
           // Leaflet bounds: getSouthWest() and getNorthEast() or getWest()/getEast()/getSouth()/getNorth()
           const south = bounds.getSouth()
           const north = bounds.getNorth()
-          let west = bounds.getWest()
-          let east = bounds.getEast()
+          const west = bounds.getWest()
+          const east = bounds.getEast()
           // handle antimeridian-crossing bounds
           if (east < west) {
             // sample in [west, 180] U [-180, east]

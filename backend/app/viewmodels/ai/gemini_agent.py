@@ -1,6 +1,8 @@
 import os
+
 import google.generativeai as genai
 from dotenv import load_dotenv
+
 
 def get_gemini_response(prompt: str):
     # Load env from current directory or parent
@@ -71,4 +73,4 @@ def get_gemini_response(prompt: str):
         response = convo.send_message(system_prompt + prompt)
         return response.text
     except Exception as e:
-        return f"Error communicating with AI Core: {str(e)}"
+        return f"Error communicating with AI Core: {e!s}"

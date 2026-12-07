@@ -3,12 +3,12 @@ Action Simulator for Virtual Interventions
 Simulates the effects of virtual actions
 """
 from datetime import datetime
-from typing import Dict, List
+
 
 class ActionSimulator:
     """Simulates virtual actions and their effects"""
     
-    def simulate_action(self, action: Dict, current_state: Dict) -> Dict:
+    def simulate_action(self, action: dict, current_state: dict) -> dict:
         """Simulate a single virtual action"""
         action_type = action.get("type", "")
         
@@ -25,7 +25,7 @@ class ActionSimulator:
         else:
             return self._simulate_generic(action, current_state)
     
-    def _simulate_cooling_node(self, action: Dict, state: Dict) -> Dict:
+    def _simulate_cooling_node(self, action: dict, state: dict) -> dict:
         """Simulate cooling node activation"""
         zones = action.get("zones", [])
         intensity = action.get("intensity", 0.8)
@@ -51,7 +51,7 @@ class ActionSimulator:
             "timestamp": datetime.now().isoformat()
         }
     
-    def _simulate_air_purifier(self, action: Dict, state: Dict) -> Dict:
+    def _simulate_air_purifier(self, action: dict, state: dict) -> dict:
         """Simulate air purifier activation"""
         zones = action.get("zones", [])
         aqi_reduction = action.get("aqi_reduction", 20)
@@ -73,7 +73,7 @@ class ActionSimulator:
             "timestamp": datetime.now().isoformat()
         }
     
-    def _simulate_coastal_shield(self, action: Dict, state: Dict) -> Dict:
+    def _simulate_coastal_shield(self, action: dict, state: dict) -> dict:
         """Simulate coastal shield deployment"""
         return {
             "action_id": action.get("action", "COASTAL_SHIELD"),
@@ -86,7 +86,7 @@ class ActionSimulator:
             "timestamp": datetime.now().isoformat()
         }
     
-    def _simulate_green_corridor(self, action: Dict, state: Dict) -> Dict:
+    def _simulate_green_corridor(self, action: dict, state: dict) -> dict:
         """Simulate green corridor creation"""
         trees = action.get("trees", 100)
         
@@ -103,7 +103,7 @@ class ActionSimulator:
             "timestamp": datetime.now().isoformat()
         }
     
-    def _simulate_traffic_rerouting(self, action: Dict, state: Dict) -> Dict:
+    def _simulate_traffic_rerouting(self, action: dict, state: dict) -> dict:
         """Simulate traffic rerouting"""
         return {
             "action_id": action.get("action", "TRAFFIC_REROUTING"),
@@ -117,7 +117,7 @@ class ActionSimulator:
             "timestamp": datetime.now().isoformat()
         }
     
-    def _simulate_generic(self, action: Dict, state: Dict) -> Dict:
+    def _simulate_generic(self, action: dict, state: dict) -> dict:
         """Simulate generic action"""
         return {
             "action_id": action.get("action", "GENERIC"),
@@ -127,7 +127,7 @@ class ActionSimulator:
             "timestamp": datetime.now().isoformat()
         }
     
-    def simulate_multiple_actions(self, actions: List[Dict], state: Dict) -> Dict:
+    def simulate_multiple_actions(self, actions: list[dict], state: dict) -> dict:
         """Simulate multiple actions and aggregate effects"""
         results = []
         total_effects = {

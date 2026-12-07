@@ -3,8 +3,9 @@ UCSN Decision Engine for Virtual Actions
 Makes decisions about virtual interventions
 """
 from datetime import datetime
-from typing import Dict, List
+
 from app.viewmodels.ml.auto_decision import get_automated_decisions
+
 
 class VirtualDecisionEngine:
     """Decision engine for virtual interventions"""
@@ -12,7 +13,7 @@ class VirtualDecisionEngine:
     def __init__(self):
         self.decision_history = []
     
-    def make_decision(self, state: Dict) -> Dict:
+    def make_decision(self, state: dict) -> dict:
         """Make decision based on current state"""
         # Use existing auto-decision system
         city = state.get("region", "Anand Vihar")
@@ -31,7 +32,7 @@ class VirtualDecisionEngine:
             "total_actions": len(virtual_actions)
         }
     
-    def _convert_to_virtual_action(self, decision: Dict, state: Dict) -> Dict:
+    def _convert_to_virtual_action(self, decision: dict, state: dict) -> dict:
         """Convert decision to virtual action"""
         action_type = decision.get("action", "")
         

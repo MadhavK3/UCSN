@@ -2,9 +2,8 @@
 Traffic Emission Model
 Simulates CO₂ and pollutant emissions from traffic
 """
-import numpy as np
 from datetime import datetime
-from typing import Dict, List
+
 
 class TrafficEmissionModel:
     """Model for traffic emission calculations"""
@@ -14,7 +13,7 @@ class TrafficEmissionModel:
         self.hour = datetime.now().hour
         self.base_vehicle_count = 1000  # Base vehicles per hour
     
-    def calculate_emissions(self) -> Dict:
+    def calculate_emissions(self) -> dict:
         """Calculate traffic emissions for all zones"""
         zones = self._get_zone_configs()
         zone_emissions = {}
@@ -71,7 +70,7 @@ class TrafficEmissionModel:
             "worst_zone": max(zone_emissions.items(), key=lambda x: x[1]["co2_emissions_kg_per_hour"])[0]
         }
     
-    def _get_zone_configs(self) -> List[Dict]:
+    def _get_zone_configs(self) -> list[dict]:
         """Get zone configurations"""
         return [
             {"id": "zone_isbt", "traffic_intensity": 0.95, "area_km2": 0.5},

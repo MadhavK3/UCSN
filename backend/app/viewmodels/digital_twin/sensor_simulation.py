@@ -2,11 +2,12 @@
 Virtual Sensor Simulation
 Generates realistic sensor readings for PM2.5, AQI, temperature, CO₂, and flood risk
 """
-import numpy as np
 from datetime import datetime, timedelta
-from typing import Dict, List
 
-def generate_sensor_readings(zone_id: str, coordinates: Dict, base_aqi: float = 80, base_temp: float = 30.0) -> Dict:
+import numpy as np
+
+
+def generate_sensor_readings(zone_id: str, coordinates: dict, base_aqi: float = 80, base_temp: float = 30.0) -> dict:
     """
     Generate virtual sensor readings for a zone
     """
@@ -72,7 +73,7 @@ def _aqi_to_pm25(aqi: float) -> float:
     else:
         return 100 + (aqi - 200) * 0.5
 
-def _calculate_flood_risk(coordinates: Dict) -> str:
+def _calculate_flood_risk(coordinates: dict) -> str:
     """Calculate flood risk based on location"""
     # Simplified: assume some areas are more flood-prone
     lat = coordinates.get("lat", 28.65)
@@ -82,7 +83,7 @@ def _calculate_flood_risk(coordinates: Dict) -> str:
     else:
         return "Low"
 
-def generate_dynamic_heatmap(zones: List[Dict], sensors: List[Dict]) -> Dict:
+def generate_dynamic_heatmap(zones: list[dict], sensors: list[dict]) -> dict:
     """
     Generate dynamic heatmap data for visualization
     """
@@ -126,7 +127,7 @@ def generate_dynamic_heatmap(zones: List[Dict], sensors: List[Dict]) -> Dict:
         }
     }
 
-def generate_wind_flow_simulation(zones: List[Dict], wind_speed: float = 5.0, wind_direction: float = 270) -> Dict:
+def generate_wind_flow_simulation(zones: list[dict], wind_speed: float = 5.0, wind_direction: float = 270) -> dict:
     """
     Generate wind flow simulation for pollution dispersion
     """

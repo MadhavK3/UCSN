@@ -1,8 +1,8 @@
 import os
 import smtplib
 from email.message import EmailMessage
-from dotenv import load_dotenv
 
+from dotenv import load_dotenv
 
 # Load root .env
 load_dotenv(dotenv_path=os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), '.env')))

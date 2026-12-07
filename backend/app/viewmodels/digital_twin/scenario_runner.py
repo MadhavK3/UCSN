@@ -4,9 +4,10 @@ Runs predefined scenarios and simulates UCSN reactions
 """
 import json
 import os
-from datetime import datetime, timedelta
-from typing import Dict, List
+from datetime import datetime
+
 from app.viewmodels.digital_twin.digital_twin_engine import DigitalTwinEngine
+
 
 class ScenarioRunner:
     """Runs climate scenarios and simulates system responses"""
@@ -16,7 +17,7 @@ class ScenarioRunner:
         self.engine = DigitalTwinEngine(region)
         self.scenarios_dir = os.path.join(os.path.dirname(__file__), "presets")
     
-    def run_scenario(self, scenario_name: str) -> Dict:
+    def run_scenario(self, scenario_name: str) -> dict:
         """Run a predefined scenario"""
         scenario_file = os.path.join(self.scenarios_dir, f"{scenario_name}.json")
         
@@ -49,7 +50,7 @@ class ScenarioRunner:
             "impact_assessment": self._assess_impact(modified_state, reactions)
         }
     
-    def _get_builtin_scenario(self, scenario_name: str) -> Dict:
+    def _get_builtin_scenario(self, scenario_name: str) -> dict:
         """Get built-in scenario configuration"""
         scenarios = {
             "severe_pollution_morning_peak": {
@@ -124,7 +125,7 @@ class ScenarioRunner:
         
         return scenarios.get(scenario_name)
     
-    def _apply_scenario_conditions(self, state: Dict, scenario: Dict) -> Dict:
+    def _apply_scenario_conditions(self, state: dict, scenario: dict) -> dict:
         """Apply scenario conditions to state"""
         conditions = scenario.get("conditions", {})
         
@@ -144,7 +145,7 @@ class ScenarioRunner:
         
         return state
     
-    def _simulate_ucsn_reactions(self, state: Dict, scenario: Dict) -> List[Dict]:
+    def _simulate_ucsn_reactions(self, state: dict, scenario: dict) -> list[dict]:
         """Simulate UCSN system reactions to scenario"""
         reactions = []
         
@@ -208,7 +209,7 @@ class ScenarioRunner:
         
         return reactions
     
-    def _assess_impact(self, state: Dict, reactions: List[Dict]) -> Dict:
+    def _assess_impact(self, state: dict, reactions: list[dict]) -> dict:
         """Assess impact of scenario and reactions"""
         initial_aqi = state.get("current_metrics", {}).get("aqi", {}).get("average_aqi", 80)
         initial_temp = state.get("current_metrics", {}).get("heat_island", {}).get("average_temperature", 30.0)
@@ -238,7 +239,7 @@ class ScenarioRunner:
             "critical_actions": sum(1 for r in reactions if r.get("priority") == "CRITICAL")
         }
 
-def run_scenario(scenario_name: str, region: str = "Anand Vihar") -> Dict:
+def run_scenario(scenario_name: str, region: str = "Anand Vihar") -> dict:
     """Run a scenario"""
     runner = ScenarioRunner(region)
     return runner.run_scenario(scenario_name)

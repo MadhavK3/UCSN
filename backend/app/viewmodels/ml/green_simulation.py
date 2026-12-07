@@ -1,8 +1,9 @@
-import random
 import math
+import os
+import random
 
 from app.viewmodels.ingestion.openweather import fetch_weather_by_coords
-import os
+
 
 def detect_hotspots(city: str = "Mumbai", lat: float = 19.0760, lon: float = 72.8777):
     # Fetch real weather if possible to set base temp

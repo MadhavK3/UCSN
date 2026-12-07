@@ -2,10 +2,12 @@
 Sector-Wise Criticality Ranking (City Risk Score)
 AI ranks each region as Low, Medium, High, Critical based on multiple factors
 """
-import numpy as np
 from datetime import datetime
-from typing import Dict, List
+
+import numpy as np
+
 from app.viewmodels.ml.command_hub import get_command_hub_status
+
 
 class CityRiskScorer:
     """
@@ -31,7 +33,7 @@ class CityRiskScorer:
             {"id": "sector_6", "name": "Coastal Zone", "lat": 19.0169, "lon": 72.8280, "population_density": 0.7}
         ]
     
-    def calculate_sector_risk(self, sector: Dict, hub_status: Dict) -> Dict:
+    def calculate_sector_risk(self, sector: dict, hub_status: dict) -> dict:
         """
         Calculate risk score for a single sector
         """
@@ -116,7 +118,7 @@ class CityRiskScorer:
             "recommendations": self._get_recommendations(risk_level, sector_temp, sector_aqi, flood_risk)
         }
     
-    def _score_metric(self, value: float, thresholds: Dict, is_multiplier: bool = False) -> float:
+    def _score_metric(self, value: float, thresholds: dict, is_multiplier: bool = False) -> float:
         """Convert metric value to risk score (0-100)"""
         if is_multiplier:
             # For multipliers, higher is worse
@@ -143,7 +145,7 @@ class CityRiskScorer:
             else:
                 return value / thresholds["low"] * 25
     
-    def _score_categorical(self, value: str, thresholds: Dict) -> float:
+    def _score_categorical(self, value: str, thresholds: dict) -> float:
         """Convert categorical value to risk score"""
         if value == thresholds["critical"] or value == "High":
             return 100
@@ -154,7 +156,7 @@ class CityRiskScorer:
         else:
             return 10
     
-    def _get_recommendations(self, risk_level: str, temp: float, aqi: float, flood: str) -> List[str]:
+    def _get_recommendations(self, risk_level: str, temp: float, aqi: float, flood: str) -> list[str]:
         """Generate AI recommendations based on risk factors"""
         recommendations = []
         
@@ -179,7 +181,7 @@ class CityRiskScorer:
         
         return recommendations
 
-def get_city_risk_scores(city: str = "Mumbai") -> Dict:
+def get_city_risk_scores(city: str = "Mumbai") -> dict:
     """
     Get risk scores for all city sectors
     """

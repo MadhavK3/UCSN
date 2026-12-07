@@ -1,8 +1,9 @@
-import os
 import math
+
 import requests
 
-def fetch_weather(city: str, api_key: str = None):
+
+def fetch_weather(city: str, api_key: str | None = None):
     """Fetch weather from OpenWeather when api_key provided, otherwise return a synthetic fallback.
 
     This reduces reliance on an external API for development and demo runs.
@@ -28,7 +29,7 @@ def fetch_weather(city: str, api_key: str = None):
         return {"city": city, "error": str(e), "source": "fallback"}
 
 
-def fetch_temperature_grid(city: str, api_key: str = None, grid_size: int = 3, spacing_km: float = 5.0):
+def fetch_temperature_grid(city: str, api_key: str | None = None, grid_size: int = 3, spacing_km: float = 5.0):
     """Return a small grid of temperature points around the given city.
 
     If an OpenWeather API key is provided the function will geocode the city and
@@ -109,7 +110,7 @@ def fetch_temperature_grid(city: str, api_key: str = None, grid_size: int = 3, s
         return {"city": city, "points": points, "error": str(e)}
 
 
-def fetch_weather_by_coords(lat: float, lon: float, api_key: str = None):
+def fetch_weather_by_coords(lat: float, lon: float, api_key: str | None = None):
     """Fetch current weather using OpenWeather by latitude/longitude.
 
     Falls back to a small synthetic response when api_key is missing or on error.
@@ -134,7 +135,7 @@ def fetch_weather_by_coords(lat: float, lon: float, api_key: str = None):
         return {"coord": {"lat": lat, "lon": lon}, "error": str(e), "source": "fallback"}
 
 
-def reverse_geocode(lat: float, lon: float, api_key: str = None):
+def reverse_geocode(lat: float, lon: float, api_key: str | None = None):
     """Return a simple place/city name from coordinates using OpenWeather reverse geocoding.
 
     Falls back to a generic name when api_key is missing or on error.
@@ -154,7 +155,7 @@ def reverse_geocode(lat: float, lon: float, api_key: str = None):
         return {"name": "Unknown", "error": str(e), "source": "fallback"}
 
 
-def fetch_forecast(city: str, api_key: str = None):
+def fetch_forecast(city: str, api_key: str | None = None):
     """Fetch 5-day/3-hour forecast from OpenWeather.
     
     Useful for determining trends (rising/falling temperature).

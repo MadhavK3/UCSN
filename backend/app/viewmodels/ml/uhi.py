@@ -1,5 +1,6 @@
 from app.viewmodels.ml.green_simulation import detect_hotspots
 
+
 def run_uhi_model(satellite_data, city="Mumbai"):
     # Get hotspots with coordinates
     # For now we default to Mumbai coords if not provided in satellite_data

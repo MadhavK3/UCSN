@@ -2,8 +2,6 @@
 Policy Engine + Safety Checks
 Prevents conflicting actions and enforces safety rules
 """
-from typing import Dict, List, Optional
-from datetime import datetime
 
 class PolicyEngine:
     """
@@ -15,7 +13,7 @@ class PolicyEngine:
         self.safety_checks = self._initialize_safety_checks()
         self.conflict_rules = self._initialize_conflict_rules()
     
-    def _initialize_policies(self) -> List[Dict]:
+    def _initialize_policies(self) -> list[dict]:
         """Initialize system policies"""
         return [
             {
@@ -75,7 +73,7 @@ class PolicyEngine:
             }
         ]
     
-    def _initialize_safety_checks(self) -> List[Dict]:
+    def _initialize_safety_checks(self) -> list[dict]:
         """Initialize safety checks"""
         return [
             {
@@ -95,7 +93,7 @@ class PolicyEngine:
             }
         ]
     
-    def _initialize_conflict_rules(self) -> List[Dict]:
+    def _initialize_conflict_rules(self) -> list[dict]:
         """Initialize conflict resolution rules"""
         return [
             {
@@ -115,7 +113,7 @@ class PolicyEngine:
             }
         ]
     
-    def validate_action(self, action: Dict, context: Dict) -> Dict:
+    def validate_action(self, action: dict, context: dict) -> dict:
         """
         Validate a single action against policies
         """
@@ -136,13 +134,12 @@ class PolicyEngine:
                         "action": "DEFER",
                         "reason": policy.get("reason", "Action deferred by policy")
                     }
-                elif policy["action"] == "MODIFY":
-                    if "modification" in policy:
-                        action = policy["modification"](action)
-                        modifications.append({
-                            "policy_id": policy["id"],
-                            "modification": policy.get("reason", "Action modified by policy")
-                        })
+                elif policy["action"] == "MODIFY" and "modification" in policy:
+                    action = policy["modification"](action)
+                    modifications.append({
+                        "policy_id": policy["id"],
+                        "modification": policy.get("reason", "Action modified by policy")
+                    })
         
         # Run safety checks
         safety_results = []
@@ -170,7 +167,7 @@ class PolicyEngine:
             "action": action
         }
     
-    def resolve_conflicts(self, actions: List[Dict], context: Dict) -> List[Dict]:
+    def resolve_conflicts(self, actions: list[dict], context: dict) -> list[dict]:
         """
         Resolve conflicts between multiple actions
         """
@@ -191,7 +188,7 @@ class PolicyEngine:
         
         return resolved
     
-    def _resolve_energy_conflict(self, actions: List[Dict], context: Dict) -> List[Dict]:
+    def _resolve_energy_conflict(self, actions: list[dict], context: dict) -> list[dict]:
         """Resolve energy capacity conflicts"""
         current_load = context.get("energy_load", 4500)
         max_capacity = 6000
@@ -224,7 +221,7 @@ class PolicyEngine:
         
         return resolved
     
-    def _resolve_zone_conflict(self, actions: List[Dict], context: Dict) -> List[Dict]:
+    def _resolve_zone_conflict(self, actions: list[dict], context: dict) -> list[dict]:
         """Resolve zone conflicts"""
         zone_actions = {}
         
@@ -246,7 +243,7 @@ class PolicyEngine:
         
         return resolved
     
-    def _resolve_action_conflict(self, actions: List[Dict], context: Dict) -> List[Dict]:
+    def _resolve_action_conflict(self, actions: list[dict], context: dict) -> list[dict]:
         """Resolve conflicting actions (e.g., raise vs lower)"""
         # Check for conflicting action pairs
         conflicts = {

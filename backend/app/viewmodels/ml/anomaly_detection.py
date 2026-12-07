@@ -2,10 +2,11 @@
 ML-Based Anomaly Detection for Climate Events
 Detects unusual patterns in temperature, rainfall, and other climate metrics
 """
-import numpy as np
-from datetime import datetime, timedelta
-from typing import Dict, List
 import math
+from datetime import datetime, timedelta
+
+import numpy as np
+
 
 class AnomalyDetector:
     """
@@ -14,7 +15,7 @@ class AnomalyDetector:
     def __init__(self):
         self.threshold_multiplier = 2.5  # Standard deviations for anomaly
     
-    def detect_anomalies(self, data: List[float], metric_name: str = "temperature") -> Dict:
+    def detect_anomalies(self, data: list[float], metric_name: str = "temperature") -> dict:
         """
         Detect anomalies in time series data using Z-score and IQR methods
         """
@@ -100,7 +101,7 @@ class AnomalyDetector:
         else:
             return "All systems normal. No anomalies detected."
 
-def detect_temperature_anomalies(city: str = "Mumbai", hours_back: int = 48) -> Dict:
+def detect_temperature_anomalies(city: str = "Mumbai", hours_back: int = 48) -> dict:
     """
     Detect temperature anomalies using ML
     """
@@ -127,7 +128,7 @@ def detect_temperature_anomalies(city: str = "Mumbai", hours_back: int = 48) -> 
     
     return result
 
-def detect_rainfall_anomalies(city: str = "Mumbai", hours_back: int = 72) -> Dict:
+def detect_rainfall_anomalies(city: str = "Mumbai", hours_back: int = 72) -> dict:
     """
     Detect rainfall anomalies using ML
     """
@@ -149,7 +150,7 @@ def detect_rainfall_anomalies(city: str = "Mumbai", hours_back: int = 72) -> Dic
     
     return result
 
-def detect_energy_anomalies(city: str = "Mumbai", hours_back: int = 24) -> Dict:
+def detect_energy_anomalies(city: str = "Mumbai", hours_back: int = 24) -> dict:
     """
     Detect energy demand anomalies using ML
     """

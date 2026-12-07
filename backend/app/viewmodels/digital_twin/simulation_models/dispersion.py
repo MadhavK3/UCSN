@@ -2,10 +2,11 @@
 PM2.5 Dispersion Model
 Simulates PM2.5 dispersion based on wind direction, traffic load, and building layout
 """
-import numpy as np
-from datetime import datetime
-from typing import Dict, List
 import math
+from datetime import datetime
+
+import numpy as np
+
 
 class DispersionModel:
     """Model for PM2.5 dispersion simulation"""
@@ -16,7 +17,7 @@ class DispersionModel:
         self.wind_direction = wind_direction
         self.hour = datetime.now().hour
     
-    def calculate_dispersion(self) -> Dict:
+    def calculate_dispersion(self) -> dict:
         """Calculate PM2.5 dispersion across zones"""
         zones = self._get_zone_positions()
         dispersion_map = {}
@@ -31,7 +32,7 @@ class DispersionModel:
             
             # Calculate upwind/downwind effects
             upwind_zones = self._get_upwind_zones(zone, zones)
-            downwind_zones = self._get_downwind_zones(zone, zones)
+            self._get_downwind_zones(zone, zones)
             
             # Upwind contribution (pollution from upwind zones)
             upwind_pm25 = 0
@@ -70,7 +71,7 @@ class DispersionModel:
             "average_pm25": round(np.mean([z["pm25"] for z in dispersion_map.values()]), 1)
         }
     
-    def _get_zone_positions(self) -> List[Dict]:
+    def _get_zone_positions(self) -> list[dict]:
         """Get zone positions and base PM2.5"""
         return [
             {"id": "zone_isbt", "lat": 28.6506, "lon": 77.3153, "base_pm25": 120.0, "building_density": 0.9},
@@ -81,27 +82,25 @@ class DispersionModel:
             {"id": "zone_commercial", "lat": 28.6490, "lon": 77.3150, "base_pm25": 130.0, "building_density": 0.95}
         ]
     
-    def _get_upwind_zones(self, zone: Dict, all_zones: List[Dict]) -> List[Dict]:
+    def _get_upwind_zones(self, zone: dict, all_zones: list[dict]) -> list[dict]:
         """Get zones upwind from current zone"""
         # Simplified: zones to the west (assuming wind from west)
         upwind = []
         for z in all_zones:
-            if z["id"] != zone["id"]:
-                # Check if zone is upwind (west of current zone)
-                if z["lon"] < zone["lon"]:
-                    upwind.append(z)
+            # Check if zone is upwind (west of current zone)
+            if z["id"] != zone["id"] and z["lon"] < zone["lon"]:
+                upwind.append(z)
         return upwind
     
-    def _get_downwind_zones(self, zone: Dict, all_zones: List[Dict]) -> List[Dict]:
+    def _get_downwind_zones(self, zone: dict, all_zones: list[dict]) -> list[dict]:
         """Get zones downwind from current zone"""
         downwind = []
         for z in all_zones:
-            if z["id"] != zone["id"]:
-                if z["lon"] > zone["lon"]:
-                    downwind.append(z)
+            if z["id"] != zone["id"] and z["lon"] > zone["lon"]:
+                downwind.append(z)
         return downwind
     
-    def _calculate_distance(self, zone1: Dict, zone2: Dict) -> float:
+    def _calculate_distance(self, zone1: dict, zone2: dict) -> float:
         """Calculate distance between two zones (km)"""
         # Haversine formula (simplified)
         lat1, lon1 = zone1["lat"], zone1["lon"]

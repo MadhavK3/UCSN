@@ -1,10 +1,11 @@
 import asyncio
 from datetime import datetime
-from typing import List
+
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
+
 from app.database import Notification, Reminder, get_db
 from app.services.notifications_service import broadcast_event, subscribe, unsubscribe
 
@@ -47,7 +48,7 @@ class NotificationOut(BaseModel):
     model_config = {"from_attributes": True}
 
 
-@router.get("/reminders", response_model=List[ReminderOut])
+@router.get("/reminders", response_model=list[ReminderOut])
 def list_reminders(db: Session = Depends(get_db)):
     return db.query(Reminder).order_by(Reminder.remind_at.asc()).all()
 
@@ -75,7 +76,7 @@ def delete_reminder(reminder_id: int, db: Session = Depends(get_db)):
     db.commit()
 
 
-@router.get("/notifications", response_model=List[NotificationOut])
+@router.get("/notifications", response_model=list[NotificationOut])
 def list_notifications(db: Session = Depends(get_db)):
     return db.query(Notification).order_by(Notification.created_at.desc()).limit(100).all()
 
@@ -126,7 +127,7 @@ async def stream_notifications(request: Request):
                 try:
                     data = await asyncio.wait_for(queue.get(), timeout=15.0)
                     yield f"data: {data}\n\n"
-                except asyncio.TimeoutError:
+                except TimeoutError:
                     yield ": keepalive\n\n"
         finally:
             unsubscribe(queue)

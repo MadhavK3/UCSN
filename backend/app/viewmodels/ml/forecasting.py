@@ -2,10 +2,11 @@
 ML-Based Time Series Forecasting for Climate Predictions
 Uses statistical models and simplified ML approaches for temperature, flood, and energy forecasting
 """
-import numpy as np
-from datetime import datetime, timedelta
-from typing import Dict, List
 import math
+from datetime import datetime, timedelta
+
+import numpy as np
+
 
 class SimpleLSTM:
     """
@@ -16,7 +17,7 @@ class SimpleLSTM:
         self.sequence_length = sequence_length
         self.weights = None
     
-    def predict(self, historical_data: List[float], forecast_hours: int = 48) -> List[Dict]:
+    def predict(self, historical_data: list[float], forecast_hours: int = 48) -> list[dict]:
         """
         Predict future values based on historical data
         Uses exponential smoothing and trend analysis
@@ -61,7 +62,7 @@ class SimpleLSTM:
         
         return predictions
 
-def forecast_temperature(city: str = "Mumbai", hours_ahead: int = 48) -> Dict:
+def forecast_temperature(city: str = "Mumbai", hours_ahead: int = 48) -> dict:
     """
     ML-based temperature forecasting
     """
@@ -117,7 +118,7 @@ def forecast_temperature(city: str = "Mumbai", hours_ahead: int = 48) -> Dict:
         "timestamp": datetime.now().isoformat()
     }
 
-def forecast_flood_risk(city: str = "Mumbai", hours_ahead: int = 72) -> Dict:
+def forecast_flood_risk(city: str = "Mumbai", hours_ahead: int = 72) -> dict:
     """
     ML-based flood risk forecasting
     """
@@ -166,7 +167,7 @@ def forecast_flood_risk(city: str = "Mumbai", hours_ahead: int = 72) -> Dict:
         "timestamp": datetime.now().isoformat()
     }
 
-def forecast_energy_demand(city: str = "Mumbai", hours_ahead: int = 24) -> Dict:
+def forecast_energy_demand(city: str = "Mumbai", hours_ahead: int = 24) -> dict:
     """
     ML-based energy demand forecasting
     """

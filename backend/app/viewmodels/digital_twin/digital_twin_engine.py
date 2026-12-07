@@ -2,10 +2,8 @@
 Digital Twin Engine for Anand Vihar
 Simulates AQI, PM2.5, CO₂, heat islands, traffic emissions, and long-term projections
 """
-import numpy as np
-from datetime import datetime, timedelta
-from typing import Dict, List, Optional
-import math
+from datetime import datetime
+
 
 class DigitalTwinEngine:
     """
@@ -23,7 +21,7 @@ class DigitalTwinEngine:
         }
         self.state = self._initialize_state()
     
-    def _initialize_state(self) -> Dict:
+    def _initialize_state(self) -> dict:
         """Initialize digital twin state"""
         return {
             "region": self.region,
@@ -40,17 +38,24 @@ class DigitalTwinEngine:
             }
         }
     
-    def generate_state(self, include_projections: bool = True) -> Dict:
+    def generate_state(self, include_projections: bool = True) -> dict:
         """
         Generate complete digital twin state
         """
-        from app.viewmodels.digital_twin.simulation_models.aqi_model import AQIModel
-        from app.viewmodels.digital_twin.simulation_models.heat_model import HeatModel
-        from app.viewmodels.digital_twin.simulation_models.dispersion import DispersionModel
-        from app.viewmodels.digital_twin.simulation_models.traffic_emissions import TrafficEmissionModel
-        from app.viewmodels.digital_twin.simulation_models.long_term_projection import LongTermProjectionModel
-        from app.viewmodels.ingestion.openweather import fetch_weather_by_coords
         import os
+
+        from app.viewmodels.digital_twin.simulation_models.aqi_model import AQIModel
+        from app.viewmodels.digital_twin.simulation_models.dispersion import (
+            DispersionModel,
+        )
+        from app.viewmodels.digital_twin.simulation_models.heat_model import HeatModel
+        from app.viewmodels.digital_twin.simulation_models.long_term_projection import (
+            LongTermProjectionModel,
+        )
+        from app.viewmodels.digital_twin.simulation_models.traffic_emissions import (
+            TrafficEmissionModel,
+        )
+        from app.viewmodels.ingestion.openweather import fetch_weather_by_coords
         
         # Fetch real-time weather data
         # Center of Anand Vihar: 28.6506, 77.3153
@@ -112,7 +117,7 @@ class DigitalTwinEngine:
         
         return state
     
-    def _generate_zones(self) -> List[Dict]:
+    def _generate_zones(self) -> list[dict]:
         """Generate zones for Anand Vihar"""
         return [
             {
@@ -178,9 +183,11 @@ class DigitalTwinEngine:
             }
         ]
     
-    def _generate_sensors(self, aqi_data: Dict, heat_data: Dict) -> List[Dict]:
+    def _generate_sensors(self, aqi_data: dict, heat_data: dict) -> list[dict]:
         """Generate virtual sensor readings"""
-        from app.viewmodels.digital_twin.sensor_simulation import generate_sensor_readings
+        from app.viewmodels.digital_twin.sensor_simulation import (
+            generate_sensor_readings,
+        )
         
         zones = self._generate_zones()
         sensors = []
@@ -199,7 +206,7 @@ class DigitalTwinEngine:
         
         return sensors
     
-    def _calculate_hotspots(self, zones: List[Dict], aqi_data: Dict, heat_data: Dict, traffic_data: Dict) -> List[Dict]:
+    def _calculate_hotspots(self, zones: list[dict], aqi_data: dict, heat_data: dict, traffic_data: dict) -> list[dict]:
         """Calculate pollution and heat hotspots"""
         hotspots = []
         
@@ -235,7 +242,7 @@ class DigitalTwinEngine:
         
         return hotspots
     
-    def update_state(self, interventions: List[Dict]) -> Dict:
+    def update_state(self, interventions: list[dict]) -> dict:
         """Update state based on interventions"""
         state = self.generate_state()
         state["interventions"] = interventions
@@ -245,13 +252,12 @@ class DigitalTwinEngine:
             if intervention["type"] == "cooling_node":
                 # Reduce temperature in affected zones
                 for zone in state["zones"]:
-                    if zone["id"] in intervention.get("affected_zones", []):
-                        if "temperature" in zone:
-                            zone["temperature"] -= 2.0
+                    if zone["id"] in intervention.get("affected_zones", []) and "temperature" in zone:
+                        zone["temperature"] -= 2.0
         
         return state
 
-def get_digital_twin_state(region: str = "Anand Vihar", include_projections: bool = True) -> Dict:
+def get_digital_twin_state(region: str = "Anand Vihar", include_projections: bool = True) -> dict:
     """Get digital twin state for a region"""
     engine = DigitalTwinEngine(region)
     return engine.generate_state(include_projections)

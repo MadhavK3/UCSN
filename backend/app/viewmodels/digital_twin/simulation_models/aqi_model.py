@@ -2,9 +2,10 @@
 AQI Model for Digital Twin
 Simulates AQI levels across regions based on traffic, industry, and weather
 """
-import numpy as np
 from datetime import datetime
-from typing import Dict, List
+
+import numpy as np
+
 
 class AQIModel:
     """Model for calculating AQI based on multiple factors"""
@@ -19,7 +20,7 @@ class AQIModel:
         self.base_aqi = max(50, 300 - (self.wind_speed * 15))
         self.hour = datetime.now().hour
     
-    def calculate_aqi(self) -> Dict:
+    def calculate_aqi(self) -> dict:
         """Calculate AQI for all zones"""
         zones = self._get_zone_configs()
         zone_aqi = {}
@@ -114,7 +115,7 @@ class AQIModel:
         else:
             return "Hazardous"
     
-    def _get_zone_configs(self) -> List[Dict]:
+    def _get_zone_configs(self) -> list[dict]:
         """Get zone configurations for Anand Vihar"""
         return [
             {"id": "zone_isbt", "traffic_intensity": 0.95, "green_coverage": 0.1, "building_density": 0.9},

@@ -2,9 +2,10 @@
 Long-Term Climate Impact Projection Model
 Projects climate metrics over 1 month, 1 year, and 10 years
 """
+from datetime import datetime
+
 import numpy as np
-from datetime import datetime, timedelta
-from typing import Dict, List
+
 
 class LongTermProjectionModel:
     """Model for long-term climate projections"""
@@ -12,7 +13,7 @@ class LongTermProjectionModel:
     def __init__(self, region: str = "Anand Vihar"):
         self.region = region
     
-    def generate_projections(self, current_state: Dict) -> Dict:
+    def generate_projections(self, current_state: dict) -> dict:
         """Generate long-term projections"""
         projections = {
             "1_month": self._project_1_month(current_state),
@@ -27,7 +28,7 @@ class LongTermProjectionModel:
             "intervention_impact": self._calculate_intervention_impact(current_state)
         }
     
-    def _project_1_month(self, state: Dict) -> Dict:
+    def _project_1_month(self, state: dict) -> dict:
         """Project 1 month ahead"""
         current_aqi = state.get("current_metrics", {}).get("aqi", {}).get("average_aqi", 80)
         current_temp = state.get("current_metrics", {}).get("heat_island", {}).get("average_temperature", 30.0)
@@ -45,7 +46,7 @@ class LongTermProjectionModel:
             "heat_island_reduction_potential": round(1.0, 1)  # 1°C reduction possible
         }
     
-    def _project_1_year(self, state: Dict) -> Dict:
+    def _project_1_year(self, state: dict) -> dict:
         """Project 1 year ahead"""
         current_aqi = state.get("current_metrics", {}).get("aqi", {}).get("average_aqi", 80)
         current_temp = state.get("current_metrics", {}).get("heat_island", {}).get("average_temperature", 30.0)
@@ -64,7 +65,7 @@ class LongTermProjectionModel:
             "energy_savings_mwh": round(1000.0, 1)
         }
     
-    def _project_10_years(self, state: Dict) -> Dict:
+    def _project_10_years(self, state: dict) -> dict:
         """Project 10 years ahead"""
         current_aqi = state.get("current_metrics", {}).get("aqi", {}).get("average_aqi", 80)
         current_temp = state.get("current_metrics", {}).get("heat_island", {}).get("average_temperature", 30.0)
@@ -88,7 +89,7 @@ class LongTermProjectionModel:
             }
         }
     
-    def _calculate_intervention_impact(self, state: Dict) -> Dict:
+    def _calculate_intervention_impact(self, state: dict) -> dict:
         """Calculate impact of interventions"""
         interventions = state.get("interventions", [])
         

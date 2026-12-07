@@ -2,8 +2,7 @@
 Carbon Footprint Tracking and Offset Calculator
 Calculates CO₂ emissions reduced by climate interventions
 """
-import math
-from datetime import datetime, timedelta
+from datetime import datetime
 
 # Carbon sequestration rates (kg CO₂ per unit per year)
 CARBON_RATES = {

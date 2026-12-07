@@ -2,8 +2,6 @@
 AI-Powered Cost-Benefit Analysis for Climate Interventions
 Calculates ROI, payback period, and optimal intervention mix
 """
-from typing import List, Dict
-import math
 from datetime import datetime
 
 # Cost data (in USD, can be converted to INR)
@@ -55,7 +53,7 @@ ENERGY_COST_PER_KWH = 0.12  # USD per kWh
 CARBON_CREDIT_PRICE = 15  # USD per ton CO₂
 DISCOUNT_RATE = 0.05  # 5% annual discount rate
 
-def calculate_intervention_cba(intervention_type: str, quantity: float, area: float = None) -> Dict:
+def calculate_intervention_cba(intervention_type: str, quantity: float, area: float | None = None) -> dict:
     """
     Calculate cost-benefit analysis for a single intervention type
     
@@ -136,7 +134,7 @@ def calculate_intervention_cba(intervention_type: str, quantity: float, area: fl
         "timestamp": datetime.now().isoformat()
     }
 
-def optimize_intervention_mix(budget_usd: float, priorities: List[str] = None) -> Dict:
+def optimize_intervention_mix(budget_usd: float, priorities: list[str] | None = None) -> dict:
     """
     AI-powered optimization: Suggest optimal intervention mix within budget
     

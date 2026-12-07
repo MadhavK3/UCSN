@@ -3,10 +3,14 @@ AI-Powered Automated Decision Engine
 Uses ML models to automatically trigger interventions based on predictions and anomalies
 """
 from datetime import datetime
-from typing import Dict, List
-from app.viewmodels.ml.forecasting import forecast_temperature, forecast_flood_risk
-from app.viewmodels.ml.anomaly_detection import detect_temperature_anomalies, detect_rainfall_anomalies
+
+from app.viewmodels.ml.anomaly_detection import (
+    detect_rainfall_anomalies,
+    detect_temperature_anomalies,
+)
 from app.viewmodels.ml.command_hub import get_command_hub_status
+from app.viewmodels.ml.forecasting import forecast_flood_risk, forecast_temperature
+
 
 class AutoDecisionEngine:
     """
@@ -23,7 +27,7 @@ class AutoDecisionEngine:
         }
         self.decision_history = []
     
-    def analyze_and_decide(self, city: str = "Mumbai") -> Dict:
+    def analyze_and_decide(self, city: str = "Mumbai") -> dict:
         """
         Main decision function: analyzes all data sources and makes automated decisions
         """
@@ -43,7 +47,7 @@ class AutoDecisionEngine:
         confidence_scores = []
         
         # Decision 1: Temperature-based cooling
-        current_temp = current_status["subsystems"]["uhi"]["average_temp"]
+        current_status["subsystems"]["uhi"]["average_temp"]
         predicted_max = temp_forecast["statistics"]["maximum"]
         
         if predicted_max > self.decision_thresholds["temperature_critical"]:
@@ -96,7 +100,7 @@ class AutoDecisionEngine:
             decisions.append({
                 "action": "PREPARE_FLOOD_DEFENSE",
                 "priority": rainfall_anomalies["severity"].upper(),
-                "reason": f"Anomaly detection: Unusual rainfall pattern detected",
+                "reason": "Anomaly detection: Unusual rainfall pattern detected",
                 "target": "Flood-prone areas",
                 "confidence": 0.88,
                 "ml_model": "Anomaly Detection System"
@@ -140,7 +144,7 @@ class AutoDecisionEngine:
             "recommendation": self._generate_recommendation(decisions, overall_confidence)
         }
     
-    def _generate_recommendation(self, decisions: List[Dict], confidence: float) -> str:
+    def _generate_recommendation(self, decisions: list[dict], confidence: float) -> str:
         """Generate AI recommendation based on decisions"""
         if not decisions:
             return "All systems operating normally. No automated interventions required."
@@ -151,14 +155,14 @@ class AutoDecisionEngine:
         
         return f"{len(decisions)} intervention(s) recommended with {confidence*100:.0f}% confidence. Review and approve actions."
 
-def get_automated_decisions(city: str = "Mumbai") -> Dict:
+def get_automated_decisions(city: str = "Mumbai") -> dict:
     """
     Get AI-powered automated decisions
     """
     engine = AutoDecisionEngine()
     return engine.analyze_and_decide(city)
 
-def execute_automated_decision(decision_id: str, approve: bool = True) -> Dict:
+def execute_automated_decision(decision_id: str, approve: bool = True) -> dict:
     """
     Execute an automated decision (simulated)
     """

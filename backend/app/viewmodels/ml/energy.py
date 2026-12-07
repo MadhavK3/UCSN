@@ -1,6 +1,7 @@
 import random
 from datetime import datetime, timedelta
 
+
 def run_energy_model(city: str = "Mumbai"):
     # Simulate dynamic energy demand
     peak_demand = round(random.uniform(2.0, 3.5), 2) # MW

@@ -1,5 +1,6 @@
 import random
 
+
 def run_coastal_shield_simulation(tide_level: float = 1.0, storm_surge_risk: bool = False):
     """
     Simulates the status of Smart Coastal Shields.

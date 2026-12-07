@@ -3,10 +3,14 @@ Multi-Agent Orchestrator
 Coordinates Heat, Flood, AQI, and Energy agents with conflict resolution
 """
 from datetime import datetime
-from typing import Dict, List, Optional
+
+from app.viewmodels.ml.anomaly_detection import (
+    detect_rainfall_anomalies,
+    detect_temperature_anomalies,
+)
 from app.viewmodels.ml.command_hub import get_command_hub_status
-from app.viewmodels.ml.forecasting import forecast_temperature, forecast_flood_risk
-from app.viewmodels.ml.anomaly_detection import detect_temperature_anomalies, detect_rainfall_anomalies
+from app.viewmodels.ml.forecasting import forecast_flood_risk, forecast_temperature
+
 
 class Agent:
     """Base agent class"""
@@ -16,11 +20,11 @@ class Agent:
         self.status = "active"
         self.last_action = None
     
-    def analyze(self, context: Dict) -> Dict:
+    def analyze(self, context: dict) -> dict:
         """Analyze current situation and recommend actions"""
         raise NotImplementedError
     
-    def get_actions(self) -> List[Dict]:
+    def get_actions(self) -> list[dict]:
         """Get recommended actions"""
         raise NotImplementedError
 
@@ -29,7 +33,7 @@ class HeatAgent(Agent):
     def __init__(self):
         super().__init__("Heat Agent", priority=1)  # Highest priority
     
-    def analyze(self, context: Dict) -> Dict:
+    def analyze(self, context: dict) -> dict:
         temp = context.get("temperature", 30.0)
         forecast = context.get("temp_forecast")
         anomalies = context.get("temp_anomalies", {})
@@ -50,7 +54,7 @@ class HeatAgent(Agent):
             "recommended_actions": self._get_actions(risk_level, temp)
         }
     
-    def _get_actions(self, risk_level: str, temp: float) -> List[Dict]:
+    def _get_actions(self, risk_level: str, temp: float) -> list[dict]:
         actions = []
         if risk_level == "Critical":
             actions.append({
@@ -75,7 +79,7 @@ class FloodAgent(Agent):
     def __init__(self):
         super().__init__("Flood Agent", priority=2)
     
-    def analyze(self, context: Dict) -> Dict:
+    def analyze(self, context: dict) -> dict:
         flood_risk = context.get("flood_risk", "Low")
         forecast = context.get("flood_forecast", {})
         anomalies = context.get("rainfall_anomalies", {})
@@ -92,7 +96,7 @@ class FloodAgent(Agent):
             "recommended_actions": self._get_actions(risk_level, forecast)
         }
     
-    def _get_actions(self, risk_level: str, forecast: Dict) -> List[Dict]:
+    def _get_actions(self, risk_level: str, forecast: dict) -> list[dict]:
         actions = []
         if risk_level == "High":
             actions.append({
@@ -117,7 +121,7 @@ class AQIAgent(Agent):
     def __init__(self):
         super().__init__("AQI Agent", priority=3)
     
-    def analyze(self, context: Dict) -> Dict:
+    def analyze(self, context: dict) -> dict:
         aqi = context.get("aqi", 80)
         
         risk_level = "Low"
@@ -135,7 +139,7 @@ class AQIAgent(Agent):
             "recommended_actions": self._get_actions(risk_level, aqi)
         }
     
-    def _get_actions(self, risk_level: str, aqi: float) -> List[Dict]:
+    def _get_actions(self, risk_level: str, aqi: float) -> list[dict]:
         actions = []
         if risk_level == "Critical":
             actions.append({
@@ -160,7 +164,7 @@ class EnergyAgent(Agent):
     def __init__(self):
         super().__init__("Energy Agent", priority=4)  # Lowest priority (supports others)
     
-    def analyze(self, context: Dict) -> Dict:
+    def analyze(self, context: dict) -> dict:
         current_load = context.get("energy_load", 4500)
         max_capacity = 6000  # MW
         utilization = current_load / max_capacity
@@ -182,7 +186,7 @@ class EnergyAgent(Agent):
             "recommended_actions": self._get_actions(risk_level, utilization)
         }
     
-    def _get_actions(self, risk_level: str, utilization: float) -> List[Dict]:
+    def _get_actions(self, risk_level: str, utilization: float) -> list[dict]:
         actions = []
         if risk_level == "Critical":
             actions.append({
@@ -215,7 +219,7 @@ class CoordinatorBrain:
         ]
         self.policy_engine = None  # Will be set by PolicyEngine
     
-    def orchestrate(self, city: str = "Mumbai", policy_engine=None) -> Dict:
+    def orchestrate(self, city: str = "Mumbai", policy_engine=None) -> dict:
         """
         Orchestrate all agents and resolve conflicts
         """
@@ -281,7 +285,7 @@ class CoordinatorBrain:
             }
         }
     
-    def _simple_resolve(self, actions: List[Dict], context: Dict) -> List[Dict]:
+    def _simple_resolve(self, actions: list[dict], context: dict) -> list[dict]:
         """Simple conflict resolution (prioritize by agent priority)"""
         # Sort by priority (CRITICAL > HIGH > MEDIUM)
         priority_order = {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "LOW": 3}
@@ -298,7 +302,7 @@ class CoordinatorBrain:
         
         return resolved
 
-def get_multi_agent_orchestration(city: str = "Mumbai", policy_engine=None) -> Dict:
+def get_multi_agent_orchestration(city: str = "Mumbai", policy_engine=None) -> dict:
     """
     Get multi-agent orchestration results
     """
