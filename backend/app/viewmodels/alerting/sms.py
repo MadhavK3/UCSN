@@ -40,4 +40,4 @@ def send_sms_alert(phone: str, message: str):
             print(f"SMTP gateway send failed: {e}")
 
     # Final fallback: print to console (safe for local/demo runs)
-    print(f"[ALERT] To: {phone} — Message: {message}")
+    print(f"[ALERT] To: {phone} - Message: {message}")

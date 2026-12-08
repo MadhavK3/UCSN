@@ -52,7 +52,7 @@ const Heatmap = forwardRef<HeatmapHandle, HeatmapProps>(({ center, zoom }, ref) 
           // ignore
         }
       }, () => {
-        // permission denied or error — noop
+        // permission denied or error - noop
       }, { maximumAge: 60_000, timeout: 10_000 })
     } catch (e) {
       // ignore

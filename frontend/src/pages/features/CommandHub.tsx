@@ -81,7 +81,7 @@ const CommandHub: React.FC = () => {
                             <Cpu className="mr-3 text-purple-600 dark:text-purple-400" /> Neural Orchestration
                         </h2>
                         <p className="text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
-                            The Command Hub acts as the city's brain. It ingests data from satellite feeds, ground sensors, and weather stations. Using deep reinforcement learning, it optimizes the deployment of resources—activating pumps before floods occur or triggering cooling systems ahead of heatwaves.
+                            The Command Hub acts as the city's brain. It ingests data from satellite feeds, ground sensors, and weather stations. Using deep reinforcement learning, it optimizes the deployment of resources-activating pumps before floods occur or triggering cooling systems ahead of heatwaves.
                         </p>
                         <ul className="space-y-4 text-gray-600 dark:text-gray-400">
                             <li className="flex items-start">
