@@ -8,9 +8,7 @@
 [![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
-## Video Demonstration
-
-[Watch Here](https://youtu.be/6tekVWPuZZ4?si=EDNUr8Edz0fPgNkP)
+## Video Demonstration [Watch Here](https://youtu.be/6tekVWPuZZ4?si=EDNUr8Edz0fPgNkP)
 
 ---
 
