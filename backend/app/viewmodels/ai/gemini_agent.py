@@ -1,7 +1,8 @@
 import os
 
-import google.generativeai as genai
 from dotenv import load_dotenv
+from google import genai
+from google.genai import types
 
 
 def get_gemini_response(prompt: str):
@@ -15,38 +16,32 @@ def get_gemini_response(prompt: str):
     if not api_key:
         return "Error: Gemini API key not configured."
 
-    genai.configure(api_key=api_key)
-    
-    # Set up the model
-    generation_config = {
-        "temperature": 0.9,
-        "top_p": 1,
-        "top_k": 1,
-        "max_output_tokens": 2048,
-    }
+    client = genai.Client(api_key=api_key)
 
-    safety_settings = [
-        {
-            "category": "HARM_CATEGORY_HARASSMENT",
-            "threshold": "BLOCK_MEDIUM_AND_ABOVE"
-        },
-        {
-            "category": "HARM_CATEGORY_HATE_SPEECH",
-            "threshold": "BLOCK_MEDIUM_AND_ABOVE"
-        },
-        {
-            "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT",
-            "threshold": "BLOCK_MEDIUM_AND_ABOVE"
-        },
-        {
-            "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
-            "threshold": "BLOCK_MEDIUM_AND_ABOVE"
-        },
-    ]
-
-    model = genai.GenerativeModel(model_name="gemini-2.0-flash-lite",
-                                  generation_config=generation_config,
-                                  safety_settings=safety_settings)
+    config = types.GenerateContentConfig(
+        temperature=0.9,
+        top_p=1.0,
+        top_k=1,
+        max_output_tokens=2048,
+        safety_settings=[
+            types.SafetySetting(
+                category=types.HarmCategory.HARM_CATEGORY_HARASSMENT,
+                threshold=types.HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE,
+            ),
+            types.SafetySetting(
+                category=types.HarmCategory.HARM_CATEGORY_HATE_SPEECH,
+                threshold=types.HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE,
+            ),
+            types.SafetySetting(
+                category=types.HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT,
+                threshold=types.HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE,
+            ),
+            types.SafetySetting(
+                category=types.HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT,
+                threshold=types.HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE,
+            ),
+        ],
+    )
 
     system_prompt = """
     You are the AI Command Hub Assistant for the Urban Climate Shield Network (UCSN).
@@ -69,8 +64,11 @@ def get_gemini_response(prompt: str):
     """
     
     try:
-        convo = model.start_chat(history=[])
-        response = convo.send_message(system_prompt + prompt)
+        response = client.models.generate_content(
+            model="gemini-3.5-flash-lite",
+            contents=system_prompt + prompt,
+            config=config,
+        )
         return response.text
     except Exception as e:
         return f"Error communicating with AI Core: {e!s}"

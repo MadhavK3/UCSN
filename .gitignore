@@ -8,7 +8,6 @@ venv/
 env/
 ENV/
 
-
 # Byte-compiled / optimized / DLL files
 *.so
 
@@ -20,21 +19,23 @@ eggs/
 .installed.cfg
 *.egg
 
-# Pytest
+# Pytest & linters
 .pytest_cache/
-
-# mypy
 .mypy_cache/
+.ruff_cache/
 
-# coverage
+# Coverage
 .coverage
+.coverage.*
 coverage.xml
+htmlcov/
+frontend/coverage/
 
-# VS Code
-
-
-# JetBrains
+# IDE & Editors
+.vscode/
 .idea/
+*.swp
+*.swo
 
 # OS files
 .DS_Store
@@ -49,13 +50,13 @@ pnpm-debug.log*
 
 # Vite / frontend build
 frontend/dist/
-/.vite/
+.vite/
 
 # Logs & PIDs
 *.log
 *.pid
 
-# Databases
+# Databases & generated artifacts
 *.sqlite3
 *.db
 *.sqlite*
@@ -65,8 +66,3 @@ backend/test-report.pdf
 .env
 .env.*
 !.env.example
-
-# Coverage
-htmlcov/
-.coverage.*
-frontend/coverage/
